@@ -1,0 +1,35 @@
+{
+  "name": "C++/Qt Dev Container",
+  "build": { "dockerfile": "Dockerfile" },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "llvm-vs-code-extensions.vscode-clangd",
+        "theqtcompany.qt-cpp",
+        "theqtcompany.qt-core"
+      ],
+      "settings": {
+        "C_Cpp.intelliSenseEngine": "disabled",
+        "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
+        "clangd.arguments": ["--compile-commands-dir=${workspaceFolder}", "--background-index"],
+        "cmake.buildDirectory": "${workspaceFolder}/build_wsl_ubuntu"
+      }
+    }
+  },
+  "remoteUser": "vscode",
+  "mounts": [
+    "source=\\\\wsl.localhost\\Ubuntu\\tmp\\.X11-unix,target=/tmp/.X11-unix,type=bind",
+    "source=\\\\wsl.localhost\\Ubuntu\\mnt\\wslg,target=/mnt/wslg,type=bind"
+  ],
+  "containerEnv": {
+    "QT_QPA_PLATFORM": "xcb",
+    "DISPLAY": ":0",
+    "WAYLAND_DISPLAY": "wayland-0",
+    "XDG_RUNTIME_DIR": "/mnt/wslg/runtime-dir",
+    "PULSE_SERVER": "/mnt/wslg/PulseServer"
+  },
+//   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+//   "workspaceFolder": "/workspace"
+}
